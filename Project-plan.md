@@ -1,27 +1,58 @@
 ## 1. Introduction
+The phenomenon referred to as "dead zones" have increased in number and size over the past years. These zones are marine regions with low dissolved oxygen concentrations (DO). One commonly known dead zone is the northern Gulf of Mexico (nGOM). This region have evolved due to eutrophication of bacterioplankton respiration and seasonal stratification. Due to the large amount of microbes, their respiration has reduced the surrounding oxygen levels so that the environment is not habitable for many organisms. This condition where DO is below 2 mgliter-1/~62.5 mikromol kg-1 is called hypoxia, and will prevent deoxygenation of bottom waters. The nGOM is one of the largest hypoxic zones in the world, due to the massive nitrogen runoff from Mississippi and Atchafalaya Rivers close by. The nitrogen is absorbed by plankton at upper part of the water, which thereafter produce organic matter that will sink and fuel the microbes present at the bottom. As this area continues to expand, its impact on the surrounding ecosystem is growing. It is therefore of interest to get more understanding of the composition and interplay between organisms living in these areas, by identifying their metabolic roles. A previous study conducted by Cameron Thrash _et al._ (2017) had a goal to determine the metabolic roles of uncultivated bacterioplankton lineages in the nGOM. By metagenomic data they assembled genomes of bacteria and concluded that the most abundant groups were Marine Group II Euryarchaeota (MGII), SAR406 and SAR202. Additionally, metatranscriptomic data was used to assess their metabolic activity.
 
 ## 2. Goals
-The aim with this project is to replicate the analyses made by the authors on the paper XX. This includes studying biological samples coming from the nGOM and to determine what organisms are present in these areas. Furthermore, 
-
+The aim with this project is to replicate the analyses made by Cameron Thrash _et al._ (2017) in their paper _Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico ”dead zone”_. This includes studying biological samples coming from the nGOM and to determine what organisms are present in these areas through metagenomic analyses. Furthermore, it is of interest to analyze the expression level of the produced bins, as well as to functionally annotate them and conclude their phylogenetic position. The authors used a dataset too large given the space capacity and time constraint on this project, and a subset of data will therefore be used for these analyses.
 
 ## 3. Questions
-- What organisms live in the nGOM?
-- What is the metabolic roles of the detected organisms?
+- What organisms can be identified in the bins produced by the metagenomic analyses?
+- What is the metabolic roles (function) of the detected organisms? 
+- How does the expression level of bins vary? 
 - Are the interpretations from this study similar to those that the authors made? Are the organisms found the same even though this project is based on a subset of their data?
 - 
 
-## 4. Type of biological sample
+## 4. Data management
+### 4.1 Biological and sequence data
+The data used for this study consists of microbial samples taken from the oxygen minimum at the bottom of nGOM. The samples had varying DO concentrations (~2.2 to 132 mikromol kg-1). Both DNA and RNA were extracted from the samples and separately sequenced using Illumina HiSeq 2000 which generated 100 bp, pair-end reads. Trimming? Lastly, the reads were used in the metagenomic and metatranscriptomic analyses in this project. 
+
+### 4.2 Data structure
 
 
-## 5. Type of data
+## 5. Methods
+A summary of all planned analyses is found below. However, the number of analyses and softwares chosen might change during the course of the project. An overview of the flow of data and analyses used can be found in Figure 1 below.  
 
+_Figure 1: Flow of data_
 
-## 6. Methods
-### 6.1 Software
+### 5.1 Reads Quality Control
+Since the whole study will be based on the metagenome assembly this becomes a critical step. To minimize the possibility of making erroneous interpretations of the final result, it is there of much importance to check the reads before assembling. Including bad quality reads in the assembly will result in an assembly of poor quality. The software used for the quality control will be **FastQC**, which can be run through UPPMAX. The input to the software will be FASTQ-files containing the reads. The result will be reported in an HTML-file from which I will be able to conclude the quality, which could be of importance to keep in mind further analyses.
 
-### 6.2 Analyses
+### 5.2 Metagenome assembly
+The assembly will be conducted using the software **Megahit** as it is optimized for NGS reads (Illumina is a Next Generation Sequencing technology). The outcome of this analyses will be contigs, constructed through contiguous, overlapping reads. 
 
-Can draw a figure showing how the data is processed in each step. What is the output. Nice flow chart. 
+### 5.3 Assembly evaluation
+It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called **MetaQuast** will be used.  From the analysis we will receive valuable plots and report summaries containing metric that will help evaluating the quality of the assembly.
+
+**reference genome?**
+
+### 5.4 Binning
+As we have assembled genomes coming from a mix of organisms, it is often useful to get a better overview by structuring them. This is done by diving them into bins depending on a certain set of parameters. In the end, each bin will ideally correspond to a taxonomic group such as a species. By classifying contigs into organisms it will be easier to reconstruct their genome. The software used for metagenome binning will be **MetaBAT**. 
+
+### 5.5 Binning evaluation
+After classifying contigs into bins it is of importance to assess the quality of the bins, to determine the performance of the software used. Also, analyzing the properties of the bins (size, GC-content, number of organisms) will provide knowledge that could be useful when drawing final conclusions. **CheckM** software includes tools that will help to determine the quality.
+
+### 5.6 Functional annotation
+Functional annotation, mapping biological information to parts of the metagenome, is important to be able to determine the metabolic roles of organisms. This could give us information about the biochemical function and process the microbes are involved in. I will be using the software pipeline **Prokka** for this task, which uses a set of tools to do structural and functional annotation.
+
+### 5.7 Phylogenetic placement 
+Since the samples for this project probably contain a massive diversity of microorganisms, it could be useful to do a phylogenetic placement of the bins. This will give us understanding of the evolutionary relationship of organisms. **PhyloPhlAn** will be used, which outputs a Newick tree file and a PhyloXML file. The software also includes the tree visualization software **GraPhlAn**, which will be used to visualize the output tree.
+
+### 5.8 Analysis of activity
+Analysis of the activity of different parts of the genomes is divided into 3 steps: Mapping, Counting and Expression analyses.
+
+The purpose of mapping is to align reads against a reference is to account for genes having different expression levels. **BWA** is used for this study as we expect that we will mostly have bacterial genomes, which lacks introns (unwanted in BWA). The RNA reads is mapped to a reference and thereafter counted. It is the counting that will give us an estimate of the level of expression. More reads mapped to a specific genomic component, such as a gene, means that it is more expressed and thereby more "active". 
+
+In the end, we have a collection of samples with varying DO concentration. It is of importance to determine whether the expression level of genes vary between these samples, which then will indicate whether the oxygen level might have an impact on the metabolism of organisms. To get an insight into this the **DESeq2** R package will be used. It will provide valuable statistics, such as mean and variance, of the expression levels under different conditions.  
+ 
 
 ## 7. Data management plan
 firs tmap rna to dna
@@ -29,6 +60,7 @@ count how many transciprts matches genes
 then we see how expressed they
 
 ## 8. Time plan 
+### 8.1 Running time analyses
+
+### 8.2 Deadlines 
 need to plan long-running times. Attention to checkpoints and plan for long running times.
-
-

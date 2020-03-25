@@ -1,7 +1,7 @@
 ## 1. Introduction
 The phenomenon referred to as "dead zones" have increased in number and size over the past years. These zones are marine regions with low dissolved oxygen concentrations (DO). One commonly known dead zone is the northern Gulf of Mexico (nGOM). This region have evolved due to eutrophication of bacterioplankton respiration and seasonal stratification. Due to the large amount of microbes, their respiration has reduced the surrounding oxygen levels so that the environment is not habitable for many organisms. This condition where DO is below 2 mgliter-1/~62.5 mikromol kg-1 is called hypoxia, and will prevent deoxygenation of bottom waters. The nGOM is one of the largest hypoxic zones in the world, due to the massive nitrogen runoff from Mississippi and Atchafalaya Rivers close by. The nitrogen is absorbed by plankton at upper part of the water, which thereafter produce organic matter that will sink and fuel the microbes present at the bottom. As this area continues to expand, its impact on the surrounding ecosystem is growing. It is therefore of interest to get more understanding of the composition and interplay between organisms living in these areas, by identifying their metabolic roles. A previous study conducted by Cameron Thrash _et al._ (2017) had a goal to determine the metabolic roles of uncultivated bacterioplankton lineages in the nGOM. By metagenomic data they assembled genomes of bacteria and concluded that the most abundant groups were Marine Group II Euryarchaeota (MGII), SAR406 and SAR202. Additionally, metatranscriptomic data was used to assess their metabolic activity.
 
-## 2. Goals
+## 2. Goal
 The aim with this project is to replicate the analyses made by Cameron Thrash _et al._ (2017) in their paper _Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico ”dead zone”_. This includes studying biological samples coming from the nGOM and to determine what organisms are present in these areas through metagenomic analyses. Furthermore, it is of interest to analyze the expression level of the produced bins, as well as to functionally annotate them and conclude their phylogenetic position. The authors used a dataset too large given the space capacity and time constraint on this project, and a subset of data will therefore be used for these analyses.
 
 ## 3. Questions
@@ -43,24 +43,42 @@ After classifying contigs into bins it is of importance to assess the quality of
 ### 5.6 Functional annotation
 Functional annotation, mapping biological information to parts of the metagenome, is important to be able to determine the metabolic roles of organisms. This could give us information about the biochemical function and process the microbes are involved in. I will be using the software pipeline **Prokka** for this task, which uses a set of tools to do structural and functional annotation.
 
-### 5.7 Phylogenetic placement 
-Since the samples for this project probably contain a massive diversity of microorganisms, it could be useful to do a phylogenetic placement of the bins. This will give us understanding of the evolutionary relationship of organisms. **PhyloPhlAn** will be used, which outputs a Newick tree file and a PhyloXML file. The software also includes the tree visualization software **GraPhlAn**, which will be used to visualize the output tree.
-
-### 5.8 Analysis of activity
+### 5.7 Analysis of activity
 Analysis of the activity of different parts of the genomes is divided into 3 steps: Mapping, Counting and Expression analyses.
 
-The purpose of mapping is to align reads against a reference is to account for genes having different expression levels. **BWA** is used for this study as we expect that we will mostly have bacterial genomes, which lacks introns (unwanted in BWA). The RNA reads is mapped to a reference and thereafter counted. It is the counting that will give us an estimate of the level of expression. More reads mapped to a specific genomic component, such as a gene, means that it is more expressed and thereby more "active". 
+The purpose of mapping is to align reads against a reference is to account for genes having different expression levels. **BWA** is used for this study as we expect that we will mostly have bacterial genomes, which lacks introns (unwanted in BWA). The RNA reads is mapped to a reference and thereafter counted. It is the counting that will give us an estimate of the level of expression. More reads mapped to a specific genomic component, such as a gene, means that it is more expressed and thereby more "active". **Htseq???**
 
 In the end, we have a collection of samples with varying DO concentration. It is of importance to determine whether the expression level of genes vary between these samples, which then will indicate whether the oxygen level might have an impact on the metabolism of organisms. To get an insight into this the **DESeq2** R package will be used. It will provide valuable statistics, such as mean and variance, of the expression levels under different conditions.  
+
+### 5.8 Phylogenetic placement 
+Since the samples for this project probably contain a massive diversity of microorganisms, it could be useful to do a phylogenetic placement of the bins. This will give us understanding of the evolutionary relationship of organisms. **PhyloPhlAn** will be used, which outputs a Newick tree file and a PhyloXML file. The software also includes the tree visualization software **GraPhlAn**, which will be used to visualize the output tree.
  
 
 ## 7. Data management plan
-firs tmap rna to dna
-count how many transciprts matches genes
-then we see how expressed they
+
 
 ## 8. Time plan 
 ### 8.1 Running time analyses
+Below is a summary of the expected running time of most analyses:
+* FastQC: ~ 15 min
+* Megahit: ~ 6 h (2 cores)
+* Quast: ~ 45 min (2 cores) xx
+* Metabat: < 30 min (2 cores)
+* CheckM: ~ 2 h (2 cores)
+* Prokka: ~ 1 h (2 cores)
+* PhyloPhlAn: ~ 6 h (2 cores)
+* BWA: ~ 4-6 h (2 cores)
+* Htseq?
+* Deseq2: No estimated time
+
+All analyses will be run through UPPMAX, except Quast that will be run locally. Some softwares such as Deseq2 and Prokka have the ability to be run both locally or using UPPMAX. The plan is to practice using UPPMAX for as many softwares as possible, but that might change during the project.
 
 ### 8.2 Deadlines 
-need to plan long-running times. Attention to checkpoints and plan for long running times.
+To make sure that I continuously progress in the project I plan to follow some deadlines and milestones. Some analyses and the corresponding date when they should be finished are listed below.
+
+* 30/3: Project plan
+* 17/4: Assembly (including quality control of reads) _(5.1 and 5.2)_
+* 23/4: Binning (including assembly evalution) _(5.3 and 5.4)_
+* 29/4: Bin quality control and functional annotation _(5.5 and 5.6)_
+* 5/5: RNA mapping _(5.7)_
+* 8/5 Phylogeny _(5.8)_

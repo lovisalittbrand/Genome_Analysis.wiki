@@ -9,7 +9,6 @@ The aim with this project is to replicate the analyses made by Cameron Thrash _e
 - What is the metabolic roles (function) of the detected organisms? 
 - How does the expression level of bins vary? 
 - Are the interpretations from this study similar to those that the authors made? Are the organisms found the same even though this project is based on a subset of their data?
-- 
 
 ## 4. Data management
 ### 4.1 Biological and sequence data
@@ -52,17 +51,14 @@ In the end, we have a collection of samples with varying DO concentration. It is
 
 ### 5.8 Phylogenetic placement 
 Since the samples for this project probably contain a massive diversity of microorganisms, it could be useful to do a phylogenetic placement of the bins. This will give us understanding of the evolutionary relationship of organisms. **PhyloPhlAn** will be used, which outputs a Newick tree file and a PhyloXML file. The software also includes the tree visualization software **GraPhlAn**, which will be used to visualize the output tree.
- 
-
-## 7. Data management plan
 
 
-## 8. Time plan 
-### 8.1 Running time analyses
+## 6. Time plan 
+### 6.1 Running time analyses
 Below is a summary of the expected running time of most analyses:
 * FastQC: ~ 15 min
 * Megahit: ~ 6 h (2 cores)
-* Quast: ~ 45 min (2 cores) xx
+* Quast: ~ 45 min (2 cores) 
 * Metabat: < 30 min (2 cores)
 * CheckM: ~ 2 h (2 cores)
 * Prokka: ~ 1 h (2 cores)
@@ -73,7 +69,7 @@ Below is a summary of the expected running time of most analyses:
 
 All analyses will be run through UPPMAX, except Quast that will be run locally. Some softwares such as Deseq2 and Prokka have the ability to be run both locally or using UPPMAX. The plan is to practice using UPPMAX for as many softwares as possible, but that might change during the project.
 
-### 8.2 Deadlines 
+### 6.2 Deadlines 
 To make sure that I continuously progress in the project I plan to follow some deadlines and milestones. Some analyses and the corresponding date when they should be finished are listed below.
 
 * 30/3: Project plan

@@ -20,7 +20,7 @@ I will try to keep organized files with a clear structure of data, by for exampl
 
 genome_analysis_git/
 
----
+___
 
 |----analyses...
 |    |---01_preprocessing

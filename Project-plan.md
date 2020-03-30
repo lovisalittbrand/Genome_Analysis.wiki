@@ -1,5 +1,5 @@
 ## 1. Introduction
-The phenomenon referred to as "dead zones" have increased in number and size over the past years. These zones are marine regions with low dissolved oxygen concentrations (DO). One commonly known dead zone is the northern Gulf of Mexico (nGOM). This region have evolved due to eutrophication of bacterioplankton respiration and seasonal stratification. Due to the large amount of microbes, their respiration has reduced the surrounding oxygen levels so that the environment is not habitable for many organisms. This condition where DO is below 2 mgliter-1/~62.5 mikromol kg-1 is called hypoxia, and will prevent deoxygenation of bottom waters. The nGOM is one of the largest hypoxic zones in the world, due to the massive nitrogen runoff from Mississippi and Atchafalaya Rivers close by. The nitrogen is absorbed by plankton at upper part of the water, which thereafter produce organic matter that will sink and fuel the microbes present at the bottom. As this area continues to expand, its impact on the surrounding ecosystem is growing. It is therefore of interest to get more understanding of the composition and interplay between organisms living in these areas, by identifying their metabolic roles. A previous study conducted by Cameron Thrash _et al._ (2017) had a goal to determine the metabolic roles of uncultivated bacterioplankton lineages in the nGOM. By metagenomic data they assembled genomes of bacteria and concluded that the most abundant groups were Marine Group II Euryarchaeota (MGII), SAR406 and SAR202. Additionally, metatranscriptomic data was used to assess their metabolic activity.
+The phenomenon referred to as "dead zones" have increased in number and size over the past years. These zones are marine regions with low dissolved oxygen concentrations (DO). One commonly known dead zone is the northern Gulf of Mexico (nGOM). This region have evolved due to eutrophication of bacterioplankton respiration and seasonal stratification. Due to the large amount of microbes, their respiration have reduced the surrounding oxygen levels so that the environment is not habitable for many organisms. As a result, this will prevent deoxygenation of bottom waters. This condition, where DO is below 2 mgliter^-1/~62.5 mikromol kg-1, is called hypoxia. The nGOM is one of the largest hypoxic zones in the world, due to the massive nitrogen runoff from Mississippi and Atchafalaya Rivers close by. The nitrogen is absorbed by plankton living at the upper part of the water, which thereafter produce organic matter that will sink and fuel the microbes present at the bottom. As this area continues to expand, its impact on the surrounding ecosystem is growing. It is therefore of interest to get more understanding of the composition and interplay between organisms living in these areas, by identifying their metabolic roles. A previous study conducted by Cameron Thrash _et al._ (2017) had a goal to determine the metabolic roles of uncultivated bacterioplankton lineages in the nGOM. With metagenomic data they assembled genomes of bacteria and concluded that the most abundant groups were Marine Group II Euryarchaeota (MGII), SAR406 and SAR202. Additionally, metatranscriptomic data was used to assess their metabolic activity.
 
 ## 2. Goal
 The aim with this project is to replicate the analyses made by Cameron Thrash _et al._ (2017) in their paper _Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico ”dead zone”_. This includes studying biological samples coming from the nGOM and to determine what organisms are present in these areas through metagenomic analyses. Furthermore, it is of interest to analyze the expression level of the produced bins, as well as to functionally annotate them and conclude their phylogenetic position. The authors used a dataset too large given the space capacity and time constraint on this project, and a subset of data will therefore be used for these analyses.
@@ -15,6 +15,33 @@ The aim with this project is to replicate the analyses made by Cameron Thrash _e
 The data used for this study consists of microbial samples taken from the oxygen minimum at the bottom of nGOM. The samples had varying DO concentrations (~2.2 to 132 mikromol kg-1). Both DNA and RNA were extracted from the samples and separately sequenced using Illumina HiSeq 2000 which generated 100 bp, pair-end reads. Trimming? Lastly, the reads were used in the metagenomic and metatranscriptomic analyses in this project. 
 
 ### 4.2 Data structure
+I will try to keep organized files with a clear structure of data, by for example creating tables using Excel. Additionally, I will try to be consistent when naming files in an informative way, and when deciding where to store them. I will have my raw data, modified data and code separated into different folders. I found it of importance to keep the original data if I for some reason have to redo the analyses. Depending on the size of the data, the files that are not too large will be stored in Git to keep as much as possible in the same place. Also, since my space on UPPMAX is limited to 32 Gb, I will compress the files that are big (FASTQ). Below is a summary of all the folders I will create in my repository. I want each code-file to start with a number followed by an informative name. In the overview below examples such as 0_script1 are given. However, I will not actually name them _script1_ but give them a more informative name instead. However, it is hard to give the exact names before starting the project.
+
+genome_analysis_git/
+|----analyses
+|    |---01_preprocessing
+|    |    |---reads_QC
+|    |---02_genome_assembly
+|    |---03_assembly_evaluation
+|    |---04_binning
+|    |---05_binning_evaluation
+|    |---06_functional_annotation
+|    |---07_activity_analysis
+|    |    |---aligned_reads
+|    |    |---counting
+|    |    |---statistics
+|    |---08_phylogenetic_placement
+|
+|----code
+|    |---0_script1
+|    |---1_script2
+|    |---2_script3
+|
+|----data
+|    |---raw_data
+|    |---metadata
+
+
 
 
 ## 5. Methods
@@ -23,13 +50,13 @@ A summary of all planned analyses is found below. However, the number of analyse
 _Figure 1: Flow of data_
 
 ### 5.1 Reads Quality Control
-Since the whole study will be based on the metagenome assembly this becomes a critical step. To minimize the possibility of making erroneous interpretations of the final result, it is there of much importance to check the reads before assembling. Including bad quality reads in the assembly will result in an assembly of poor quality. The software used for the quality control will be **FastQC**, which can be run through UPPMAX. The input to the software will be FASTQ-files containing the reads. The result will be reported in an HTML-file from which I will be able to conclude the quality, which could be of importance to keep in mind further analyses.
+Since the whole study will be based on the metagenome assembly, this becomes a critical step. To minimize the possibility of making erroneous interpretations of the final result, it is therefore of much importance to check the reads before assembling. Including bad quality reads in the assembly will result in an assembly of poor quality. The software used for the quality control will be **FastQC**, which can be run through UPPMAX. The input to the software will be FASTQ-files containing the reads. The result will be reported in an HTML-file from which I will be able to conclude the quality, which could be of importance to keep in mind further analyses.
 
 ### 5.2 Metagenome assembly
-The assembly will be conducted using the software **Megahit** as it is optimized for NGS reads (Illumina is a Next Generation Sequencing technology). The outcome of this analyses will be contigs, constructed through contiguous, overlapping reads. 
+The assembly will be conducted using the software **Megahit** as it is optimized for NGS reads (Illumina is a Next Generation Sequencing technology). The outcome of this analyses will be contigs, constructed with contiguous, overlapping reads. 
 
 ### 5.3 Assembly evaluation
-It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called **MetaQuast** will be used.  From the analysis we will receive valuable plots and report summaries containing metric that will help evaluating the quality of the assembly.
+It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called **MetaQuast** will be used.  From the analysis we will receive valuable plots and report summaries containing metrics that will help me evaluating the quality of the assembly.
 
 **reference genome?**
 
@@ -40,12 +67,12 @@ As we have assembled genomes coming from a mix of organisms, it is often useful 
 After classifying contigs into bins it is of importance to assess the quality of the bins, to determine the performance of the software used. Also, analyzing the properties of the bins (size, GC-content, number of organisms) will provide knowledge that could be useful when drawing final conclusions. **CheckM** software includes tools that will help to determine the quality.
 
 ### 5.6 Functional annotation
-Functional annotation, mapping biological information to parts of the metagenome, is important to be able to determine the metabolic roles of organisms. This could give us information about the biochemical function and process the microbes are involved in. I will be using the software pipeline **Prokka** for this task, which uses a set of tools to do structural and functional annotation.
+Functional annotation, mapping biological information to parts of the metagenome, is important to be able to determine the metabolic roles of organisms. This could give us information about the biochemical function and processes that the microbes are involved in. I will be using the software pipeline **Prokka** for this task, which uses a set of tools to do structural and functional annotation.
 
 ### 5.7 Analysis of activity
 Analysis of the activity of different parts of the genomes is divided into 3 steps: Mapping, Counting and Expression analyses.
 
-The purpose of mapping is to align reads against a reference is to account for genes having different expression levels. **BWA** is used for this study as we expect that we will mostly have bacterial genomes, which lacks introns (unwanted in BWA). The RNA reads is mapped to a reference and thereafter counted. It is the counting that will give us an estimate of the level of expression. More reads mapped to a specific genomic component, such as a gene, means that it is more expressed and thereby more "active". **Htseq???**
+The purpose of mapping is to align reads against a reference and to account for genes having different expression levels. **BWA** is used for this study as we expect that I will mostly have bacterial genomes, which lacks introns (unwanted in BWA). The RNA reads is mapped to a reference and thereafter counted. It is the counting that will give us an estimate of the level of expression. More reads mapped to a specific genomic component, such as a gene, means that it is more expressed and thereby more "active". **Htseq???**
 
 In the end, we have a collection of samples with varying DO concentration. It is of importance to determine whether the expression level of genes vary between these samples, which then will indicate whether the oxygen level might have an impact on the metabolism of organisms. To get an insight into this the **DESeq2** R package will be used. It will provide valuable statistics, such as mean and variance, of the expression levels under different conditions.  
 
@@ -70,7 +97,7 @@ Below is a summary of the expected running time of most analyses:
 All analyses will be run through UPPMAX, except Quast that will be run locally. Some softwares such as Deseq2 and Prokka have the ability to be run both locally or using UPPMAX. The plan is to practice using UPPMAX for as many softwares as possible, but that might change during the project.
 
 ### 6.2 Deadlines 
-To make sure that I continuously progress in the project I plan to follow some deadlines and milestones. Some analyses and the corresponding date when they should be finished are listed below.
+To make sure that I continuously make progress in the project I plan to follow some deadlines and milestones. Some analyses and the corresponding date when they should be finished are listed below.
 
 * 30/3: Project plan
 * 17/4: Assembly (including quality control of reads) _(5.1 and 5.2)_

@@ -1,3 +1,3 @@
 Welcome to my project wiki!
 
-In this wiki you will get information about my project which is based on the paper XX. 
+In this wiki you will get information about my project which is based on the paper _Metabolic roles of uncultivated bacterioplankton lineages in the Northern Gulf of Mexico ”dead zone”._ by Cameron Thrash et al. (2017). The main goal with the project is to examine the metabolic roles of uncultivated bacterioplankton that are present in the Northern Gulf of Mexico (nGOM). This is done using both metagenomic and metatranscriptomic analyses. 

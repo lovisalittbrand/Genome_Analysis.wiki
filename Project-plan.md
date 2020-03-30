@@ -60,8 +60,7 @@ Below is a summary of the expected running time of most analyses:
 * Prokka: ~ 1 h (2 cores)
 * PhyloPhlAn: ~ 6 h (2 cores)
 * BWA: ~ 4-6 h (2 cores)
-* Htseq?
-* Deseq2: No estimated time
+* Htseq: No estimated time 
 
 All analyses will be run through UPPMAX, except Quast that will be run locally. Some softwares such as Deseq2 and Prokka have the ability to be run both locally or using UPPMAX. The plan is to practice using UPPMAX for as many softwares as possible, but that might change during the project. I would say that one time bottleneck is the assembly since it is a crucial step of the project as well as one of the more time demanding analyses. Additionally, the first step (quality control of reads) will also probably require longer time. As it is the first analysis I will probably have to spend a lot of time first figuring out how to start writing a script, collecting the correct data, connecting to UPPMAX and the right software. Since I have limited knowledge of performing these types of analysis and using UPPMAX before, I would have to start with gaining some understanding of how everything is connected.
 

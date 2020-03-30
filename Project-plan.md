@@ -17,7 +17,7 @@ The data used for this study consists of microbial samples taken from the oxygen
 ### 4.2 Data structure
 I will try to keep organized files with a clear structure of data, by for example creating tables using Excel. Additionally, I will try to be consistent when naming files in an informative way, and when deciding where to store them. I will have my raw data, modified data and code separated into different folders. I found it of importance to keep the original data if I for some reason have to redo the analyses. Depending on the size of the data, the files that are not too large will be stored in Git to keep as much as possible in the same place. Also, since my space on UPPMAX is limited to 32 Gb, I will compress the files that are big (FASTQ). Below is a summary of all the folders I will create in my repository. I want each code-file to start with a number followed by an informative name. In the overview below examples such as 0_script1 are given. However, I will not actually name them _script1_ but give them a more informative name instead. However, it is hard to give the exact names before starting the project.
 
-![Data management plan](Project_documents/Project_plan_images/data_structure.png)
+![Data management plan](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_plan_images/data_structure.png)
 
 ## 5. Methods
 A summary of all planned analyses is found below. However, the number of analyses and softwares chosen might change during the course of the project. An overview of the flow of data and analyses used can be found in Figure 1 below.  

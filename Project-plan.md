@@ -33,8 +33,6 @@ The assembly will be conducted using the software **Megahit** as it is optimized
 ### 5.3 Assembly evaluation
 It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called **MetaQuast** will be used.  From the analysis we will receive valuable plots and report summaries containing metrics that will help me evaluating the quality of the assembly.
 
-**reference genome?**
-
 ### 5.4 Binning
 As we have assembled genomes coming from a mix of organisms, it is often useful to get a better overview by structuring them. This is done by diving them into bins depending on a certain set of parameters. In the end, each bin will ideally correspond to a taxonomic group such as a species. By classifying contigs into organisms it will be easier to reconstruct their genome. The software used for metagenome binning will be **MetaBAT**. 
 

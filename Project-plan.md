@@ -20,9 +20,7 @@ I will try to keep organized files with a clear structure of data, by for exampl
 ![Data management plan](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_plan_images/folder_structure.png)
 
 ## 5. Methods
-A summary of all planned analyses is found below. However, the number of analyses and softwares chosen might change during the course of the project. An overview of the flow of data and analyses used can be found in Figure 1 below.  
-
-_Figure 1: Flow of data_
+A summary of all planned analyses is found below. However, the number of analyses and softwares chosen might change during the course of the project. 
 
 ### 5.1 Reads Quality Control
 Since the whole study will be based on the metagenome assembly, this becomes a critical step. To minimize the possibility of making erroneous interpretations of the final result, it is therefore of much importance to check the reads before assembling. Including bad quality reads in the assembly will result in an assembly of poor quality. The DNA reads will already be trimmed, but it is however still important to assess the quality of those. The software used for the quality control will be **FastQC**, which can be run through UPPMAX. The input to the software will be FASTQ-files containing the reads. The result will be reported in an HTML-file from which I will be able to conclude the quality, which could be of importance to keep in mind further analyses.

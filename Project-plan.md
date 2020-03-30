@@ -18,11 +18,11 @@ The data used for this study consists of microbial samples taken from the oxygen
 I will try to keep organized files with a clear structure of data, by for example creating tables using Excel. Additionally, I will try to be consistent when naming files in an informative way, and when deciding where to store them. I will have my raw data, modified data and code separated into different folders. I found it of importance to keep the original data if I for some reason have to redo the analyses. Depending on the size of the data, the files that are not too large will be stored in Git to keep as much as possible in the same place. Also, since my space on UPPMAX is limited to 32 Gb, I will compress the files that are big (FASTQ). Below is a summary of all the folders I will create in my repository. I want each code-file to start with a number followed by an informative name. In the overview below examples such as 0_script1 are given. However, I will not actually name them _script1_ but give them a more informative name instead. However, it is hard to give the exact names before starting the project.
 
 
-*genome_analysis_git/
-**|----folders_structure.txt
-**|----analyses
-***|    |---01_preprocessing
-****|    |    |---reads_QC
+* genome_analysis_git/
+** |----folders_structure.txt
+** |----analyses
+*** |    |---01_preprocessing
+**** |    |    |---reads_QC
 >>>|    |---02_genome_assembly
 >>>|    |---03_assembly_evaluation
 >>>|    |---04_binning

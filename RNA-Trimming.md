@@ -36,7 +36,8 @@ _Figure 3: Per Tile Sequence Quality after trimming._
 
 I made a second attempt of trimming where I included the SLIDINGWINDOW-step. When analyzing the new reports from FastQC it again showed an improvement in quality. Figure 4 below shows how the markings of the same read-file changed when including that parameter in the trimming. Figure 5 shows how the _Per Tile sequence Quality_ improved.
 
-![Statistics after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming4.png)
+![Statistics after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/RNATrimming/Trimming4.png)
+
 _Figure 4: Statistics after second attempt of trimming._
 
 ![Per Tile Sequence Quality after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming5.png)

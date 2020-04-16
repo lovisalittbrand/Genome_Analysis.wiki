@@ -15,7 +15,7 @@ The fourth parameter, 10 corresponds to simpleClipThreshold which explains how a
 * TRAILING: 3: This step remove the bases in the end of the read in case they are below a quality threshold of 3.
 * MINLEN: 50: This step will remove the read if it is shorter than 50 bp. 
 
-In between the runs of trimming the quality of the trimmed reads were analyzed with FastQC. The result from this quality check is presented in the next section. As the quality was still not optimal, a second attempt of trimming was performed with an additional parameters _SLIDINGWINDOW_:
+In between the runs of trimming the quality of the trimmed reads were analyzed with FastQC. The result from this quality check is presented in the next section. As the quality was still not optimal, a second attempt of trimming was performed with an additional parameter _SLIDINGWINDOW_:
 * SLIDINGWINDOW:4:30: This step will perform a sliding window trimming procedure. 4 correspond to the window size and 30 to the required quality of the window. For each window it calculates the average quality and checks whether it is below the required quality score-threshold. It will make a cut in case the it is. This will result in high quality bases not being removed only due to one adjacent poor quality base. 
 
 
@@ -23,4 +23,22 @@ http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual
 
 
 ## Result
-The result from running Trimmomatic is FASTQ-files containing the trimmed reads (both paired and unpaired versions). We are only interested in the paired reads. The result from running FastQC on the trimmed reads showed that the quality had improved after trimming. When comparing the FastQC-reports from before trimming and the first trimming many metrics that were previously red were now orange och green marked. Especially the _Adapter content_ for the reads did now show very low signals of the universal Illumina adapter. The overrepresented sequences did also decrease much. However, as many metrics did still show a warning I made a second attempt of trimming where I included the SLIDINGWINDOW-step. When analyzing the new reports from FastQC it again showed an improvement in quality.
+The result from running Trimmomatic is FASTQ-files containing the trimmed reads (both paired and unpaired versions). We are only interested in the paired reads. The result from running FastQC on the trimmed reads showed that the quality had improved after trimming. Figure 1 shows how metrics differed for the read-file _SRR4342137.2_ after trimming.When comparing the FastQC-reports from before trimming and the first trimming many metrics that were previously red were now orange och green marked. Especially the _Adapter content_ for the reads did now show very low signals of the universal Illumina adapter, which is displayed in figure 2. The overrepresented sequences did also decrease much. However, many metrics were still marked in most read-files such as _Per Tile Sequence Quality_ and _Sequence Duplication levels_. The Per Tile Sequence Quality is displayed in figure 3 below. **What does these mean????**
+
+![Statistics after trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming1.png)
+_Figure 1: This figure shows how the statistics were marked before (left) and after (right) trimming._
+
+![Adapter Content after trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming2.png)
+_Figure 2: Adapter content after trimming._
+
+![Per Tile Sequence Quality after trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming3.png)
+_Figure 3: Per Tile Sequence Quality after trimming._
+
+I made a second attempt of trimming where I included the SLIDINGWINDOW-step. When analyzing the new reports from FastQC it again showed an improvement in quality. Figure 4 below shows how the markings of the same read-file changed when including that parameter in the trimming. Figure 5 shows how the _Per Tile sequence Quality_ improved.
+
+![Statistics after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming4.png)
+_Figure 4: Statistics after second attempt of trimming._
+
+![Per Tile Sequence Quality after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/tree/master/Project_documents/Project_images/RNATrimming/Trimming5.png)
+_Figure 5: Per Tile Sequence Quality after second attempt of trimming._
+

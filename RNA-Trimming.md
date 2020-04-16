@@ -42,4 +42,3 @@ _Figure 4: Statistics after second attempt of trimming._
 
 ![Per Tile Sequence Quality after second attempt of trimming](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/RNATrimming/Trimming5.png)
 _Figure 5: Per Tile Sequence Quality after second attempt of trimming._
-

@@ -23,4 +23,4 @@ http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual
 
 
 ## Result
-
+The result from running Trimmomatic is FASTQ-files containing the trimmed reads (both paired and unpaired versions). We are only interested in the paired reads. The result from running FastQC on the trimmed reads showed that the quality had improved after trimming. When comparing the FastQC-reports from before trimming and the first trimming many metrics that were previously red were now orange och green marked. Especially the _Adapter content_ for the reads did now show very low signals of the universal Illumina adapter. The overrepresented sequences did also decrease much. However, as many metrics did still show a warning I made a second attempt of trimming where I included the SLIDINGWINDOW-step. When analyzing the new reports from FastQC it again showed an improvement in quality.

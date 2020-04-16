@@ -6,6 +6,7 @@ The quality check of the reads is done using the software FastQC through UPPMAX.
 * -t 2: Specifying the number of threads I want to run 
 * -f fastq: Specifying the format of the RNA and DNA reads
 * -o ~/analyses/01_preprocessing/reads_QC_DNA or ~/analyses/01_preprocessing/reads_QC_RNA: Specifying the output directory of the result
+
 The files containing the reads are also given as input when calling FastQC. This step is done for both the trimmed DNA reads and the untrimmed RNA reads. Trimming of RNA will be done in a later step, where an additional quality check will also be done to evaluate the result of the trimming. 
 
 ## Result

@@ -22,12 +22,13 @@ The metagenome assembly resulted in 159,944 contigs from site D1 (118,996,402 bp
 MetaQuast provided valuable plots which were used to determine how many contigs from each assembly from the sites were mapped to a reference genome. These plots are shown below in figure 1 and 2.
 
 
-https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD1.png
+
+![Result Site D1](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD1.png)
 
 _Figure 1: Result Site D1 _
 
 
-https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD3.png
+![Result Site D3](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD3.png)
 
 _Figure 2: Result Site D3_
 
@@ -35,11 +36,11 @@ _Figure 2: Result Site D3_
 It is noticeable that there were not many contigs that were mapped back to a reference genome. This could be explained by that we have samples that may contain many previously uncultivated species. If they have not be cultivated and studied before, they may not exist in the databases that MetaQuast used in its search. Therefore, this result does not necessarily mean that our assembly was of poor quality. A summary of the species that did show a match against our contigs are presented in figure 3 and 4 below. These species are .. As seen by the numbers in these figures, the majority of the contigs were not aligned. 
 
 
-https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD1.png
+![Species Site D1](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD1.png)
 
-_Figure 3: Result Site D1 _
+_Figure 3: Reference genomes mapped to contigs from Site D1 _
 
 
-https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD3.png
+![Species Site D3](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD3.png)
 
-_Figure 4: Result Site D3_
+_Figure 4: Reference genomes mapped to contigs from Site D3_

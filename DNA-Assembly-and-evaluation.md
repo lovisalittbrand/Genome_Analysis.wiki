@@ -31,8 +31,8 @@ _Figure 1: Result Site D1_
 _Figure 2: Result Site D3_
 
 
-It is noticeable that there were not many contigs that were mapped back to a reference genome. This could be explained by that we have samples that may contain many previously uncultivated species. If they have not be cultivated and studied before, they may not exist in the databases that MetaQuast used in its search. Therefore, this result does not necessarily mean that our assembly was of poor quality. A summary of the species that did show a match against our contigs are presented in figure 3 and 4 below. These species are .. As seen by the numbers in these figures, the majority of the contigs were not aligned. 
-
+It is noticeable that there were not many contigs that were mapped back to a reference genome. This could be explained by that we have samples that may contain many previously uncultivated species. If they have not be cultivated and studied before, they may not exist in the databases that MetaQuast used in its search. Therefore, this result does not necessarily mean that our assembly was of poor quality. A summary of the species that did show a match against our contigs are presented in figure 3 and 4 below. As seen by the numbers in these figures, the majority of the contigs were not aligned. Out of the species shown in the list, most of them were bacterias. Many of them were also marine, such as _Fluviicola taffensis_, which agrees with our sample type (https://www.ncbi.nlm.nih.gov/pubmed/16166730). 
+ 
 
 ![Species Site D1](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD1.png)
 

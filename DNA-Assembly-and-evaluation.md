@@ -25,7 +25,7 @@ MetaQuast provided valuable plots which were used to determine how many contigs 
 
 ![Result Site D1](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD1.png)
 
-_Figure 1: Result Site D1 _
+_Figure 1: Result Site D1_
 
 
 ![Result Site D3](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SiteD3.png)
@@ -38,7 +38,7 @@ It is noticeable that there were not many contigs that were mapped back to a ref
 
 ![Species Site D1](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD1.png)
 
-_Figure 3: Reference genomes mapped to contigs from Site D1 _
+_Figure 3: Reference genomes mapped to contigs from Site D1_
 
 
 ![Species Site D3](https://github.com/lovisalittbrand/Genome_Analysis/blob/master/Project_documents/Project_images/Assembly/SpeciesD3.png)

@@ -1,8 +1,6 @@
 ## Introduction
 The assembly of the trimmed DNA reads will be done in order to be able to do further analyses. The outcome of this analyses will be contigs, constructed with contiguous, overlapping reads. The goal of an assembly is to reconstruct the original genomes present in the sample. It is crucial to assess the quality of the assembly before moving on with the binning of contains. 
 
-It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called MetaQuast will be used. The contigs produced will be compared against reference sequences. From the analysis we will receive valuable plots and report summaries containing metrics that will help me evaluating the quality of the assembly.
-
 ## Method
 For the metagenome assembly the software megahit was used, as it is designed for assemblies of metagenomes. Megahit was run for the genomes collected from sites D1 (_SRR4342129_) and D3 (_SRR4342133_) separately, and the samples were not pooled in during the run. Also, Megahit will perform the assembly multiple times using different sizes of the k-mers. The following parameters were specified when running the analyses:
 * -t 2: Specifying the number of threads that will be used in the run
@@ -12,7 +10,7 @@ For the metagenome assembly the software megahit was used, as it is designed for
 * --k-step 10: How much the size of k-mer will increase in each iteration
 Also, the trimmed DNA reads are given as input and a output directory is specified. As shown in the parameters, the sizes of k-mers tried was therefore 65, 75, 85, 95 and 105 bp. 
 
-The software used for analyzing the quality of the assembly was Metaquast. The output of the run will be a report containing valuable statistics and plots that can be used to assess the quality. The parameter used in the run was:
+Quast will be used as a software when analyzing the quality of the assembly, which accept our reads and contigs in FASTQ format. As we are dealing with metagenomes, a variant of the software called MetaQuast will be used. The contigs produced will be compared against reference sequences found in databases that MetaQuast uses in the search. From the analysis we will receive valuable plots and report summaries containing metrics that will help me evaluating the quality of the assembly. The parameter used in the run was:
 * t -2: Specifying the number of threads that will be used in the run
 Additional input was the final contigs from the assembly, the original trimmed DNA reads and specifying an output directory. 
 

@@ -4,7 +4,7 @@ The assembly of the trimmed DNA reads will be done in order to be able to do fur
 It is often needed to assess the quality of the resulting contigs from the assembly. Quast will be used as a software for this step, which will accept our reads in FASTQ format. As we are dealing with metagenomes, a variant of the software called MetaQuast will be used. The contigs produced will be compared against reference sequences. From the analysis we will receive valuable plots and report summaries containing metrics that will help me evaluating the quality of the assembly.
 
 ## Method
-For the metagenome assembly the software megahit was used, as it is designed for assemblies of metagenomes. Megahit was run for the genomes collected from sites D1 and D3 separately, and the samples were not pooled in during the run. Also, Megahit will perform the assembly multiple times using different sizes of the k-mers. The following parameters were specified when running the analyses:
+For the metagenome assembly the software megahit was used, as it is designed for assemblies of metagenomes. Megahit was run for the genomes collected from sites D1 (_SRR4342129_) and D3 (_SRR4342133_) separately, and the samples were not pooled in during the run. Also, Megahit will perform the assembly multiple times using different sizes of the k-mers. The following parameters were specified when running the analyses:
 * -t 2: Specifying the number of threads that will be used in the run
 * --kmin-1pass: Necessary command in order to reduce memory usage on UPPMAX
 * --k-min 65: Minimum k-mer size that will be tried
